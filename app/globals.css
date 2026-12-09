@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+
+
+@theme {
+  --color-apollo-teal: #1D82A6;
+  --color-apollo-teal-dark: #0E526B;
+  --color-apollo-teal-darker: #093749;
+  --color-apollo-teal-light: #EBF5F8;
+  --color-apollo-teal-hover: #166F91;
+  --color-apollo-gold: #F59E0B;
+  --color-apollo-gold-light: #FEF3C7;
+  --color-apollo-gold-hover: #D97706;
+  --color-apollo-gold-dark: #B45309;
+  --color-apollo-orange: #F59E0B;
+  --color-apollo-orange-hover: #D97706;
+  --color-apollo-slate: #64748B;
+  --color-apollo-cream: #F8FAFC;
+  --color-apollo-cream-dark: #E2E8F0;
+  --color-apollo-navy: #0A2540;
+}
+
+@layer base {
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Custom styling utilities */
+.font-serif-apollo {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Flame Orange / Gold Gradient Text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #1D82A6 0%, #0E526B 60%, #093749 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-flame-gradient {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #D97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Flame Orange Gradient Button */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #F59E0B 0%, #E68A00 60%, #D97706 100%);
+}
+
+.bg-gold-gradient:hover {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 60%, #E68A00 100%);
+}
+
+/* Apollo Teal Metallic Gradient */
+.bg-teal-gradient {
+  background: linear-gradient(135deg, #1D82A6 0%, #0E526B 50%, #093749 100%);
+}
+
+/* Glassmorphism Dark Teal */
+.glass-teal {
+  background: rgba(14, 82, 107, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.glass-teal-card {
+  background: linear-gradient(145deg, rgba(29, 130, 166, 0.9), rgba(14, 82, 107, 0.95));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  box-shadow: 0 10px 30px rgba(14, 82, 107, 0.15);
+}
+
+.glass-teal-card:hover {
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 15px 40px rgba(245, 158, 11, 0.25);
+}
+
+/* Apollo Cyan border glowing card */
+.gold-card-frame {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(29, 130, 166, 0.2);
+  box-shadow: 0 10px 25px rgba(29, 130, 166, 0.06);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-card-frame:hover {
+  border-color: #1D82A6;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px rgba(29, 130, 166, 0.18);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keyframe Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.8);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #093749;
+}
+::-webkit-scrollbar-thumb {
+  background: #1D82A6;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F59E0B;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+html { scroll-behavior: smooth; }
+
+@keyframes doctorCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.doctor-card-in {
+  animation: doctorCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .doctor-card-in { animation: none; }
+}
+
+
+.doctor-card {
+  position: relative;
+  border-radius: 30px;
+  background: linear-gradient(160deg, #ffffff 0%, #f4fafc 55%, #fff9ec 100%);
+  border: 1px solid #e3eef2;
+  box-shadow: 0 12px 34px rgba(14, 82, 107, 0.08);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.doctor-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(200, 149, 46, 0.45);
+  box-shadow: 0 30px 60px rgba(14, 82, 107, 0.16),
+    0 0 0 4px rgba(225, 181, 74, 0.10);
+}
+
+/* soft dotted texture */
+.doctor-texture {
+  background-image: radial-gradient(rgba(14, 82, 107, 0.10) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 70%);
+}
+
+/* photo scale on hover */
+.doctor-card:hover .doctor-photo {
+  transform: scale(1.05);
+}
+
+html,
+body {
+  overflow-anchor: auto;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes blobMove {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -20px) scale(1.1); }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.anim-float { animation: floaty 5s ease-in-out infinite; }
+.anim-float-slow { animation: floaty 7s ease-in-out infinite reverse; }
+.anim-spin-slow { animation: spinSlow 22s linear infinite; }
+.anim-spin-rev { animation: spinSlow 30s linear infinite reverse; }
+.anim-fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-blob { animation: blobMove 12s ease-in-out infinite; }
+.btn-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-float-slow, .anim-spin-slow, .anim-spin-rev,
+  .anim-fade-up, .anim-blob, .btn-shimmer { animation: none; }
+}
+
+@keyframes sweep {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  60%, 100% { transform: translateX(330%) skewX(-18deg); }
+}
+.photo-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: sweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* scroll karte hi cards fade-up hote hain (jo browser support kare) */
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: fadeUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-shine, .scroll-reveal { animation: none; }
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #bfd6df transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #bfd6df;
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0e526b;
+}
+
+/* GPU Acceleration & Content Visibility Optimizations */
+.gpu-accel {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 500px;
+}
+
+img {
+  decoding: async;
+}
+
+/* ── Hide Google Translate UI ── */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0 !important;
+  position: static !important;
+}
+
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+font {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GLOBAL TEXT SAFETY: works for every language
+   ═══════════════════════════════════════════════════════════ */
+h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+  text-wrap: balance;          /* evens out line lengths in headings */
+}
+p, li, blockquote {
+  overflow-wrap: break-word;
+  text-wrap: pretty;           /* avoids single-word last lines */
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 7rem;    /* anchor links stop below the fixed navbar */
+}
+
+/* Gradient text (bg-clip-text) cuts off glyph tails, so add breathing room */
+.bg-clip-text,
+.text-gold-gradient,
+.text-flame-gradient {
+  padding-block: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HINDI / TRANSLATED MODE (lightweight selectors)
+   ═══════════════════════════════════════════════════════════ */
+
+/* Devanagari font */
+:is(html.translated-ltr, html[lang="hi"]) :is(body, .font-serif-apollo, button, input, textarea) {
+  font-family: var(--font-deva), "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
+}
+
+/* Taller line-height stops overlapping (tag selectors only, cheap) */
+:is(html.translated-ltr, html[lang="hi"]) :is(h1, h2, h3, h4) {
+  line-height: 1.4 !important;
+}
+:is(html.translated-ltr, html[lang="hi"]) :is(h5, h6, p, li, label, a, button, span) {
+  line-height: 1.55 !important;
+}
+
+/* Letter-spacing breaks Devanagari conjuncts */
+:is(html.translated-ltr, html[lang="hi"]) :is(h1, h2, h3, h4, h5, h6, p, li, a, button, span, label) {
+  letter-spacing: normal !important;
+}
+
+/* Italic / very heavy weights look broken in Devanagari */
+:is(html.translated-ltr, html[lang="hi"]) .italic {
+  font-style: normal;
+}
+:is(html.translated-ltr, html[lang="hi"]) :is(.font-black, .font-extrabold) {
+  font-weight: 700;
+}
+
+/* Micro text minimum size (class selectors, not [class*=...]) */
+:is(html.translated-ltr, html[lang="hi"]) :is(.text-\[8px\], .text-\[9px\], .text-\[10px\]) {
+  font-size: 11px !important;
+}
+
+/* Allow long Hindi labels to wrap */
+:is(html.translated-ltr, html[lang="hi"]) .whitespace-nowrap {
+  white-space: normal;
+}
+:is(html.translated-ltr, html[lang="hi"]) :is(.line-clamp-2, .line-clamp-3) {
+  padding-bottom: 0.1em;
+}
+
+.notranslate {
+  line-height: normal;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SWITCH BOOST: pause heavy effects while the language changes
+   (class is added/removed automatically by the switcher)
+   ═══════════════════════════════════════════════════════════ */
+html.lang-switching :is(
+  .animate-ping, .animate-bounce, .animate-pulse, .animate-pulse-glow,
+  .cs-float-card, .cs-orb, .cs-pulse-ring, .cs-shimmer,
+  .anim-float, .anim-float-slow, .anim-spin-slow, .anim-spin-rev,
+  .anim-blob, .btn-shimmer, .photo-shine
+),
+html.lang-switching :is(.cs-orb, .cs-float-card)::after {
+  animation-play-state: paused !important;
+}
+html.lang-switching :is(
+  .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-xl, .backdrop-blur-2xl,
+  .glass-teal, .glass-teal-card
+) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PERFORMANCE / ACCESSIBILITY
+   ═══════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep Google's hidden widget in the layout (off-screen), because
+   display:none stops mobile browsers from building the dropdown */
+#google_translate_element {
+  position: absolute !important;
+  left: -9999px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Stop Google's top offset from pushing the fixed navbar down */
+html.translated-ltr,
+html.translated-rtl {
+  margin-top: 0 !important;
+}
