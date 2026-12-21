@@ -5,7 +5,19 @@ import ResourcePage from "@/components/admin/ResourcePage";
 import useAdminDoctors from "@/hooks/useAdminDoctors";
 import DoctorModal from "@/components/admin/DoctorModal";
 
-const DEPARTMENTS = ["Cardiology", "Oncology", "Gastro", "Neuro", "Orthopedics", "Others"];
+const DEPARTMENTS = ["Cardiology", "Oncology", "Gastro", "Neuro", "Orthopedics","Nephrology",
+
+"General, GI & Robotic Surgery","General Medicine","Obstetrics & Gynaecology","Critical Care"
+
+,"Pulmonology","ENT",
+
+"Dental",
+
+"Urology",
+
+"Pediatrics & Neonatology",
+
+"Ophthalmology", "Others"];
 
 const JSON_FIELDS = [
   "about", "languages", "qualifications", "highlights", "expertise",
