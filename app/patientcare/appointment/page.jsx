@@ -82,6 +82,7 @@ const INITIAL_BOOKING = {
   appointmentDate: getLocalDateInputValue(),
   consultant: "",
   consultantId: "",
+  department: "",
   pinCode: "",
   state: 21,
   district: "",
@@ -93,6 +94,26 @@ const INITIAL_BOOKING = {
   slotDetailId: "",
   slotId: "",
 };
+
+const departments = [
+  "Cardiology",
+  "Oncology",
+  "Pulmonology",
+  "Neurology",
+  "Orthopaedics",
+  "Gastroenterology",
+  "General Medicine",
+  "Interventional Radiology",
+  "Infectious Disease",
+  "Nephrology",
+  "Urology",
+  "Neonatology",
+  "General, GI & Robotic Surgery",
+  "Ophthalmology",
+  "Obstetrics & Gynaecology",
+  "ENT",
+  "Dental",
+];
 
 /* 16px on phones stops iOS zooming into inputs */
 const inputCls =
@@ -934,6 +955,7 @@ const StepOne = memo(function StepOne({
   doctors,
   doctorsLoading,
   doctorsError,
+  onDepartmentChange, // ADD
 }) {
   const [docSearch, setDocSearch] = useState("");
   const [schemeSearch, setSchemeSearch] = useState("");
@@ -1522,156 +1544,145 @@ const StepOne = memo(function StepOne({
       </FormBlock>
 
       {/* C. Consultation */}
-      <FormBlock
-        icon={Stethoscope}
-        title="Scheme Panel & Doctor Consultation"
-        desc="Choose your doctor and applicable panel scheme."
+
+<FormBlock
+  icon={Stethoscope}
+  title="Scheme Panel & Doctor Consultation"
+  desc="Choose your department, doctor and applicable panel scheme."
+>
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5 sm:gap-y-6">
+
+    {/* Scheme Name */}
+    <Field label="Scheme Name" htmlFor="f-scheme" required>
+      <SelectBox
+        id="f-scheme"
+        required
+        searchable
+        value={booking.scheme}
+        disabled={Boolean(schemesError) || schemesLoading}
+        onChange={(e) => setField("scheme", e.target.value)}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5 sm:gap-y-6">
-          <Field label="Scheme Name" htmlFor="f-scheme" required>
-            <SelectBox
-              id="f-scheme"
-              required
-              searchable
-              value={booking.scheme}
-              disabled={Boolean(schemesError) || schemesLoading}
-              onChange={(e) => setField("scheme", e.target.value)}
-            >
-              <option value="">
-                {schemesLoading ? "Loading schemes..." : "Select Scheme"}
-              </option>
-              {schemes.map((scheme) => (
-                <option key={scheme.misc_id} value={String(scheme.misc_id)}>
-                  {scheme.misc_sname || scheme.misc_name}
-                </option>
-              ))}
-            </SelectBox>
+        <option value="">
+          {schemesLoading ? "Loading schemes..." : "Select Scheme"}
+        </option>
 
-            {schemesError && (
-              <p
-                role="alert"
-                className="mt-2 text-xs font-semibold text-red-600"
-              >
-                {schemesError}
-              </p>
-            )}
-            {!schemesLoading && !schemesError && schemes.length === 0 && (
-              <p className="mt-2 text-xs text-slate-500">
-                No active schemes are available.
-              </p>
-            )}
-          </Field>
+        {schemes.map((scheme) => (
+          <option key={scheme.misc_id} value={String(scheme.misc_id)}>
+            {scheme.misc_sname || scheme.misc_name}
+          </option>
+        ))}
+      </SelectBox>
 
-          <Field label="Consultant" htmlFor="f-doctor" required>
-            <SelectBox
-              id="f-doctor"
-              required
-              searchable
-              value={booking.consultantId ? String(booking.consultantId) : ""}
-              disabled={doctorsLoading || doctors.length === 0}
-              onChange={(e) => {
-                const doc = doctors.find(
-                  (d) => String(d.id) === e.target.value,
-                );
-                setBooking((current) => ({
-                  ...current,
-                  consultantId: doc ? Number(doc.id) : "",
-                  consultant: doc ? doc.name : "",
-                  slot: "",
-                  slotDetailId: "",
-                  slotId: "",
-                }));
-              }}
-            >
-              <option value="">
-                {doctorsLoading
-                  ? "Loading consultants..."
-                  : "Select Consultant"}
-              </option>
-              {doctors.map((d) => (
-                <option key={d.id} value={String(d.id)}>
-                  {d.name}
-                </option>
-              ))}
-            </SelectBox>
+      {schemesError && (
+        <p role="alert" className="mt-2 text-xs font-semibold text-red-600">
+          {schemesError}
+        </p>
+      )}
 
-            {doctorsError && (
-              <p
-                role="alert"
-                className="mt-2 text-xs font-semibold text-red-600"
-              >
-                {doctorsError}
-              </p>
-            )}
-            {!doctorsLoading && !doctorsError && doctors.length === 0 && (
-              <p className="mt-2 text-xs text-slate-500">
-                No active consultants are currently available.
-              </p>
-            )}
-          </Field>
+      {!schemesLoading && !schemesError && schemes.length === 0 && (
+        <p className="mt-2 text-xs text-slate-500">
+          No active schemes are available.
+        </p>
+      )}
+    </Field>
 
-          {/* <Field label="Consultant" htmlFor="f-doctor" required>
-            <div className="space-y-2">
-              <DoctorCombobox
-                doctors={doctors}
-                value={booking.consultantId ? String(booking.consultantId) : ""}
-                loading={doctorsLoading}
-                onChange={(selectedDoctor) => {
-                  setBooking((current) => ({
-                    ...current,
-                    consultantId: selectedDoctor
-                      ? Number(selectedDoctor.id)
-                      : "",
-                    consultant: selectedDoctor ? selectedDoctor.name : "",
-                    slot: "",
-                    slotDetailId: "",
-                    slotId: "",
-                  }));
-                }}
-              />
+    {/* Department */}
+  <Field label="Department (Optional)" htmlFor="f-department">
+  <SelectBox
+    id="f-department"
+    searchable
+    value={booking.department || ""}
+    onChange={(e) => onDepartmentChange(e.target.value)}
+  >
+    <option value="">All Departments</option>
 
-              {doctorsError && (
-                <p
-                  role="alert"
-                  className="text-xs font-semibold text-red-600 mt-2"
-                >
-                  {doctorsError}
-                </p>
-              )}
+    {departments.map((department) => (
+      <option key={department} value={department}>
+        {department}
+      </option>
+    ))}
+  </SelectBox>
+</Field>
 
-              {!doctorsLoading && !doctorsError && doctors.length === 0 && (
-                <p className="text-xs text-slate-500 mt-2">
-                  No active consultants are currently available.
-                </p>
-              )}
-            </div>
-          </Field> */}
+    {/* Consultant */}
+    <Field label="Consultant" htmlFor="f-doctor" required>
+      <SelectBox
+        id="f-doctor"
+        required
+        searchable
+        value={booking.consultantId ? String(booking.consultantId) : ""}
+        disabled={doctorsLoading || doctors.length === 0}
+        onChange={(e) => {
+          const doc = doctors.find(
+            (d) => String(d.id) === e.target.value
+          );
 
-          <Field label="Appointment Date" htmlFor="f-date" required>
-            <div className="relative">
-              <Calendar className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0A5F7A]" />
-              <input
-                id="f-date"
-                type="date"
-                required
-                min={getLocalDateInputValue()}
-                value={booking.appointmentDate}
-                onChange={(e) => {
-                  const appointmentDate = e.target.value;
-                  setBooking((current) => ({
-                    ...current,
-                    appointmentDate,
-                    slot: "",
-                    slotDetailId: "",
-                    slotId: "",
-                  }));
-                }}
-                className={`${inputCls} pr-10`}
-              />
-            </div>
-          </Field>
-        </div>
-      </FormBlock>
+          setBooking((current) => ({
+            ...current,
+            consultantId: doc ? Number(doc.id) : "",
+            consultant: doc ? doc.name : "",
+            slot: "",
+            slotDetailId: "",
+            slotId: "",
+          }));
+        }}
+      >
+        <option value="">
+          {doctorsLoading
+            ? "Loading consultants..."
+            : "Select Consultant"}
+        </option>
+
+        {doctors.map((d) => (
+          <option key={d.id} value={String(d.id)}>
+            {d.name}
+          </option>
+        ))}
+      </SelectBox>
+
+      {doctorsError && (
+        <p role="alert" className="mt-2 text-xs font-semibold text-red-600">
+          {doctorsError}
+        </p>
+      )}
+
+      {!doctorsLoading && !doctorsError && doctors.length === 0 && (
+        <p className="mt-2 text-xs text-slate-500">
+          No active consultants are currently available.
+        </p>
+      )}
+    </Field>
+
+    {/* Appointment Date */}
+    <Field label="Appointment Date" htmlFor="f-date" required>
+      <div className="relative">
+        <Calendar className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0A5F7A]" />
+
+        <input
+          id="f-date"
+          type="date"
+          required
+          min={getLocalDateInputValue()}
+          value={booking.appointmentDate}
+          onChange={(e) => {
+            const appointmentDate = e.target.value;
+
+            setBooking((current) => ({
+              ...current,
+              appointmentDate,
+              slot: "",
+              slotDetailId: "",
+              slotId: "",
+            }));
+          }}
+          className={`${inputCls} pr-10`}
+        />
+      </div>
+    </Field>
+
+  </div>
+</FormBlock>
+
 
       <div className="pt-1 flex justify-end">
         <button type="submit" className={goldBtnCls} style={goldGradientStyle}>
@@ -2460,6 +2471,7 @@ export default function MakeAppointmentPage() {
   const [otpBusy, setOtpBusy] = useState(false);
   const [passId, setPassId] = useState("");
   const [doctors, setDoctors] = useState([]);
+  const doctorRequestRef = useRef(null);
   const [doctorsLoading, setDoctorsLoading] = useState(true);
   const [doctorsError, setDoctorsError] = useState("");
   const journeyRef = useRef(null);
@@ -2537,70 +2549,184 @@ export default function MakeAppointmentPage() {
   }, [step, booking.consultantId, booking.appointmentDate]);
   //  end
 
-  useEffect(() => {
-    const controller = new AbortController();
+//   useEffect(() => {
+//     const controller = new AbortController();
 
-    async function loadDoctors() {
-      try {
-        setDoctorsLoading(true);
-        setDoctorsError("");
+//     async function loadDoctors() {
+//       try {
+//         setDoctorsLoading(true);
+//         setDoctorsError("");
 
-        const response = await fetch("/api/appointments/doctors", {
-          method: "GET",
-          cache: "no-store",
-          signal: controller.signal,
-        });
-        const result = await response.json();
+//         const response = await fetch("/api/appointments/doctors", {
+//           method: "GET",
+//           cache: "no-store",
+//           signal: controller.signal,
+//         });
+//         const result = await response.json();
 
-        if (
-          !response.ok ||
-          result.success !== true ||
-          !Array.isArray(result.data)
-        ) {
-          throw new Error(result.message || "Unable to load consultants.");
-        }
+//         if (
+//           !response.ok ||
+//           result.success !== true ||
+//           !Array.isArray(result.data)
+//         ) {
+//           throw new Error(result.message || "Unable to load consultants.");
+//         }
 
-        const mappedDoctors = result.data
-  .filter((doctor) => doctor?.id != null && doctor?.name)
-  .map((doctor) => ({
-    id: Number(doctor.id),
-    name: String(doctor.name),
-  }));
+//         const mappedDoctors = result.data
+//   .filter((doctor) => doctor?.id != null && doctor?.name)
+//   .map((doctor) => ({
+//     id: Number(doctor.id),
+//     name: String(doctor.name),
+//   }));
 
-setDoctors(mappedDoctors);
+// setDoctors(mappedDoctors);
 
-// URL se doctor slug read karo
-const params = new URLSearchParams(window.location.search);
-const requestedSlug = params.get("doctor");
+// // URL se doctor slug read karo
+// const params = new URLSearchParams(window.location.search);
+// const requestedSlug = params.get("doctor");
 
-if (requestedSlug) {
-  const selectedDoctor = mappedDoctors.find(
-    (doctor) => createDoctorSlug(doctor.name) === requestedSlug
-  );
+// if (requestedSlug) {
+//   const selectedDoctor = mappedDoctors.find(
+//     (doctor) => createDoctorSlug(doctor.name) === requestedSlug
+//   );
 
-  if (selectedDoctor) {
-    setBooking((current) => ({
-      ...current,
-      consultantId: selectedDoctor.id,
-      consultant: selectedDoctor.name,
-    }));
-  }
-}
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          console.error("Load appointment doctors error:", error);
-          setDoctorsError(
-            "Unable to load consultants. Please refresh and try again.",
-          );
-        }
-      } finally {
-        if (!controller.signal.aborted) setDoctorsLoading(false);
+//   if (selectedDoctor) {
+//     setBooking((current) => ({
+//       ...current,
+//       consultantId: selectedDoctor.id,
+//       consultant: selectedDoctor.name,
+//     }));
+//   }
+// }
+//       } catch (error) {
+//         if (error.name !== "AbortError") {
+//           console.error("Load appointment doctors error:", error);
+//           setDoctorsError(
+//             "Unable to load consultants. Please refresh and try again.",
+//           );
+//         }
+//       } finally {
+//         if (!controller.signal.aborted) setDoctorsLoading(false);
+//       }
+//     }
+
+//     loadDoctors();
+//     return () => controller.abort();
+//   }, []);
+
+const loadDoctors = useCallback(async (department = "") => {
+  doctorRequestRef.current?.abort();
+
+  const controller = new AbortController();
+  doctorRequestRef.current = controller;
+
+  try {
+    setDoctorsLoading(true);
+    setDoctorsError("");
+
+    const query = department
+      ? `?department=${encodeURIComponent(department)}`
+      : "";
+
+    const response = await fetch(
+      `/api/appointments/doctors${query}`,
+      {
+        method: "GET",
+        cache: "no-store",
+        signal: controller.signal,
       }
+    );
+
+    const result = await response.json();
+
+    if (
+      !response.ok ||
+      result.success !== true ||
+      !Array.isArray(result.data)
+    ) {
+      throw new Error(result.message || "Unable to load consultants.");
     }
 
-    loadDoctors();
-    return () => controller.abort();
-  }, []);
+    const mappedDoctors = result.data
+      .filter((doctor) => doctor?.id != null && doctor?.name)
+      .map((doctor) => ({
+        id: Number(doctor.id),
+        name: String(doctor.name),
+      }));
+
+    setDoctors(mappedDoctors);
+
+    return mappedDoctors;
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      console.error("Load appointment doctors error:", error);
+      setDoctorsError(
+        "Unable to load consultants. Please refresh and try again."
+      );
+      setDoctors([]);
+    }
+
+    return [];
+  } finally {
+    if (!controller.signal.aborted) {
+      setDoctorsLoading(false);
+    }
+  }
+}, []);
+
+const handleDepartmentChange = useCallback(
+  (department) => {
+    setBooking((current) => ({
+      ...current,
+      department,
+      consultantId: "",
+      consultant: "",
+      slot: "",
+      slotDetailId: "",
+      slotId: "",
+    }));
+
+    loadDoctors(department);
+  },
+  [loadDoctors]
+);
+
+// Initial doctor loading
+useEffect(() => {
+  let cancelled = false;
+
+  async function initializeDoctors() {
+    const mappedDoctors = await loadDoctors("");
+
+    if (cancelled) return;
+
+    // Preserve existing doctor URL slug functionality
+    const params = new URLSearchParams(window.location.search);
+    const requestedSlug = params.get("doctor");
+
+    if (requestedSlug) {
+      const selectedDoctor = mappedDoctors.find(
+        (doctor) => createDoctorSlug(doctor.name) === requestedSlug
+      );
+
+      if (selectedDoctor) {
+        setBooking((current) => ({
+          ...current,
+          consultantId: selectedDoctor.id,
+          consultant: selectedDoctor.name,
+        }));
+      }
+    }
+  }
+
+  initializeDoctors();
+
+  return () => {
+    cancelled = true;
+    doctorRequestRef.current?.abort();
+  };
+}, [loadDoctors]);
+
 
   const setField = useCallback((key, value) => {
     setBooking((current) => ({ ...current, [key]: value }));
@@ -2983,6 +3109,7 @@ if (requestedSlug) {
                         doctors={doctors}
                         doctorsLoading={doctorsLoading}
                         doctorsError={doctorsError}
+                        onDepartmentChange={handleDepartmentChange}
                       />
                     )}
                     {step === 2 && (

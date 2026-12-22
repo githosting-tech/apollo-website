@@ -124,9 +124,9 @@ export default function Footer({ onOpenAppointmentModal }) {
 
   return (
     <footer
-      id="footer"
-      className="relative w-full overflow-hidden bg-gradient-to-br from-[#0E526B] via-[#087F9C] to-[#16A6C5] text-white"
-    >
+  id="footer"
+  className="relative z-0 w-full overflow-hidden bg-gradient-to-br from-[#0E526B] via-[#087F9C] to-[#16A6C5] text-white"
+>
       {/* ---- Background layers: all GPU-cheap (gradients only, no big blurs) ---- */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {/* darken the left so text stays readable */}
