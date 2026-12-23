@@ -97,15 +97,9 @@ export default function QuickActionsGrid({ onOpenAppointmentModal }) {
 
   return (
     <Link
-      key={card.id}
-      href={card.href || "#"}
-      onClick={(e) => {
-        if (card.id === "appointment" && onOpenAppointmentModal) {
-          e.preventDefault();
-          onOpenAppointmentModal();
-        }
-      }}
-      className={`group relative p-[1.5px] rounded-[1.75rem] cursor-pointer transition-all duration-300 hover:-translate-y-2 ${
+  key={card.id}
+  href={card.href || "#"}
+  className={`group relative p-[1.5px] rounded-[1.75rem] cursor-pointer transition-all duration-300 hover:-translate-y-2 ${
         card.highlight
           ? "bg-gradient-to-br from-red-500 via-red-600 to-[#0E526B] shadow-[0_10px_30px_rgba(239,68,68,0.35)] hover:shadow-[0_20px_45px_rgba(239,68,68,0.5)]"
           : "bg-gradient-to-br from-[#1D82A6]/60 via-white/10 to-[#F59E0B]/60 shadow-[0_10px_30px_rgba(6,32,43,0.3)] hover:shadow-[0_20px_45px_rgba(6,32,43,0.5)]"
